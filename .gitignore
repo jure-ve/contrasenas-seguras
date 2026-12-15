@@ -1,0 +1,40 @@
+# Sistema operativo
+.DS_Store
+Thumbs.db
+
+# Editores / IDEs
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+
+# Entorno y logs
+.env
+.env.*
+!.env.example
+*.log
+docs/
+
+# PHP
+vendor/
+.phpunit.result.cache
+.php-cs-fixer.cache
+composer.phar
+
+# Go
+*.exe
+*.test
+*.out
+coverage.*
+
+# C# / .NET
+bin/
+obj/
+.vs/
+*.user
+*.suo
+
+# Rust
+target/
+**/*.rs.bk
