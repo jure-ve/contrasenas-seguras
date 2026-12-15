@@ -35,7 +35,7 @@ This repository stems from the technical review of the [original article publish
 
 | Language | Status | Article | Code |
 |---|---|---|---|
-| PHP | Available | [Review article](ARTICLE_URL) | [src/php/](src/php/) |
+| PHP | Available | [Review article](https://juredev.com/en/blog/2026/reviewing-php-password-generator-fixes-and-improvements/) | [src/php/](src/php/) |
 | Go | Coming soon | — | — |
 | C# | Coming soon | — | — |
 | Rust | Coming soon | — | — |
