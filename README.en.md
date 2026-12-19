@@ -50,7 +50,7 @@ This repository stems from the technical review of the [original article publish
 |---|---|---|---|
 | PHP | Available | [Review article](https://juredev.com/en/blog/2026/reviewing-php-password-generator-fixes-and-improvements/) | [src/php/](src/php/) |
 | Go | Coming soon | — | — |
-| C# | Available | Coming soon | [src/csharp/](src/csharp/) |
+| C# | Available | [C# article](https://juredev.com/en/blog/2026/porting-secure-password-generator-to-csharp-dotnet/) | [src/csharp/](src/csharp/) |
 | Rust | Coming soon | — | — |
 
 ## How to Run (PHP)
