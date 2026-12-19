@@ -15,16 +15,29 @@ Este repositorio nace de la revisión técnica del [artículo original publicado
 - **Deduplicación previa:** elimina símbolos duplicados antes de seleccionar los caracteres obligatorios de cada categoría y construir el conjunto general de caracteres.
 
 > **Nota sobre PHP moderno:** esta implementación manual tiene una finalidad didáctica. En proyectos de producción es preferible utilizar las primitivas nativas de PHP, como `random_int()` (PHP 7.0+) o `Random\Randomizer` con `Random\Engine\Secure` (PHP 8.2+). La clase `Randomizer` ofrece métodos como `shuffleArray()` y `shuffleBytes()`; `getBytesFromString()` está disponible desde PHP 8.3. Estas APIs evitan tener que implementar manualmente el muestreo y el mezclado.
+>
+> **Nota sobre .NET moderno:** de forma equivalente en C#, las aplicaciones reales deben utilizar directamente las primitivas nativas de `System.Security.Cryptography.RandomNumberGenerator`, como `RandomNumberGenerator.GetInt32()`, `RandomNumberGenerator.Shuffle()` (.NET 8+) y `RandomNumberGenerator.GetString()` (.NET 8+), en lugar de reimplementar manualmente el muestreo y el mezclado.
 
 ## Estructura del repositorio
 
 ```text
 .
 ├── src/
+│   ├── csharp/
+│   │   ├── Example/
+│   │   │   ├── Example.csproj
+│   │   │   └── Program.cs              # Ejemplo de uso
+│   │   ├── PasswordGenerator/
+│   │   │   ├── PasswordGenerator.cs    # Implementación
+│   │   │   └── PasswordGenerator.csproj
+│   │   ├── Tests/
+│   │   │   ├── Program.cs              # Batería de 17 pruebas
+│   │   │   └── Tests.csproj
+│   │   └── PasswordGenerator.slnx      # Solución .NET 10
 │   └── php/
-│       ├── password_generator.php  # Implementación
-│       ├── example.php             # Ejemplo de uso
-│       └── tests.php               # Batería de 15 pruebas
+│       ├── password_generator.php      # Implementación
+│       ├── example.php                 # Ejemplo de uso
+│       └── tests.php                   # Batería de 15 pruebas
 ├── .gitignore
 ├── LICENSE
 ├── README.en.md
@@ -37,7 +50,7 @@ Este repositorio nace de la revisión técnica del [artículo original publicado
 |---|---|---|---|
 | PHP | Disponible | [Artículo de revisión](https://juredev.com/blog/2026/12/revisando-nuestro-generador-de-contrasenas-en-php-que-estaba-bien-que-podia-mejorar-y-como-corregirlo/) | [src/php/](src/php/) |
 | Go | Próximamente | — | — |
-| C# | Próximamente | — | — |
+| C# | Disponible | [Artículo de C#](https://juredev.com/blog/2026/12/generador-contrasenas-seguras-a-csharp-tipos-span-criptografia-net/) | [src/csharp/](src/csharp/) |
 | Rust | Próximamente | — | — |
 
 ## Cómo ejecutar (PHP)
@@ -65,6 +78,30 @@ php src/php/tests.php
 ```
 
 La suite actual contiene 15 pruebas funcionales y de validación.
+
+## Cómo ejecutar (C#)
+
+### Requisitos
+
+- .NET SDK **10.0+**.
+- No requiere dependencias externas.
+
+### Comandos
+
+Desde la raíz del repositorio:
+
+```bash
+# Compilar la solución
+dotnet build src/csharp/PasswordGenerator.slnx
+
+# Ejecutar el ejemplo
+dotnet run --project src/csharp/Example
+
+# Ejecutar la batería de pruebas
+dotnet run --project src/csharp/Tests
+```
+
+La suite actual en C# contiene 17 pruebas funcionales y de validación.
 
 ## Alcance y limitaciones
 
